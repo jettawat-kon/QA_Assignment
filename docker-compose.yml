@@ -1,0 +1,12 @@
+services:
+  test-runner:
+    build: .
+    # ตั้งค่า Environment Variables ตามที่ระบุใน README.md [cite: 86]
+    environment:
+      - BASE_URL=${BASE_URL:-https://www.saucedemo.com/}
+      - USER_EMAIL=${USER_EMAIL:-standard_user}
+      - USER_PASSWORD=${USER_PASSWORD:-secret_sauce}
+    # เชื่อมต่อโฟลเดอร์เพื่อดึงผลลัพธ์ (Artifacts) ออกมาดูภายนอก Container 
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
